@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library</title>
+</head>
+<body>
+
+<h2>Library System</h2>
+
+<form>
+    <input type="text" name="search" placeholder="Search book">
+    <button type="submit">Search</button>
+</form>
+
+<h3>Books</h3>
+
+{% for book in books %}
+<div style="border:1px solid black; padding:10px; margin:10px;">
+    <h4>{{ book.title }}</h4>
+    <p>Subject: {{ book.subject }}</p>
+    <p>Stock: {{ book.stock }}</p>
+
+    {% if book.stock > 0 %}
+        <a href="/hold/{{book.id}}">Hold Book</a>
+    {% else %}
+        <p>Available on: {{ book.return_date }}</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+<h3>Donate Book</h3>
+<form action="/donate" method="post">
+    <input name="title" placeholder="Book Title">
+    <input name="subject" placeholder="Subject">
+    <button type="submit">Donate</button>
+</form>
+
+</body>
+</html>
